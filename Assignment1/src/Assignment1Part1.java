@@ -1,32 +1,37 @@
 public class Assignment1Part1 extends SuperKarel{
     @Override
     public void run() throws Exception {
-        while (frontIsClear()){
-            initialPositionCheck();
-            moveAndPickBeeper();
-            turnLeftAndMove();
-        }
-
+        repairAllColumns();
     }
 
-    private void initialPositionCheck() throws Exception{
-            turnLeft();
-    }
-
-    private void moveAndPickBeeper() throws Exception {
-        while (frontIsClear()){
-            if(beepersPresent()){
-                move();
-            }else {
-                putBeeper();
-                move();
+    private void repairAllColumns() throws Exception{
+            if (frontIsClear()){
+                turnLeft();
+                while (frontIsClear()){
+                    moveUpIfFrontIsClear();
+                }
             }
-        }
+
     }
 
-    private void turnLeftAndMove() throws Exception{
-        turnRight();
-        moveForward();
+    private void putBeeperIfMissing() throws Exception{
+            if (noBeepersPresent()){
+                putBeeper();
+            }
     }
+
+    private void moveUpIfFrontIsClear() throws Exception{
+            while (frontIsClear()){
+                move();
+                putBeeperIfMissing();
+            }
+            turnRight();
+            moveForward();
+
+    }
+
+
+
+
 
 }
