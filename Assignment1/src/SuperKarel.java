@@ -1,6 +1,6 @@
 import com.shpp.karel.*;
 
-public class SuperKarel extends KarelTheRobot{
+public class SuperKarel extends KarelTheRobot {
 
     public void turnRight() throws Exception {
         turnLeft();
@@ -13,12 +13,12 @@ public class SuperKarel extends KarelTheRobot{
         turnLeft();
     }
 
-    public void moveForward() throws Exception{
+
+    public void moveForward() throws Exception {
         move();
         move();
         move();
         move();
     }
-
 
 }
