@@ -1,4 +1,5 @@
 public class Assignment1Part1 extends SuperKarel{
+
     @Override
     public void run() throws Exception {
         processAllColumns();
@@ -11,7 +12,7 @@ public class Assignment1Part1 extends SuperKarel{
         if (frontIsClear()) {
             while (frontIsClear()) {
                 fillColumnWithBeepers();
-                moveForward();
+                moveForwardFourTimes();
             }
             if (frontIsBlocked()) {
                 fillColumnWithBeepers();

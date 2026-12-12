@@ -14,7 +14,7 @@ public class SuperKarel extends KarelTheRobot {
     }
 
 
-    public void moveForward() throws Exception {
+    public void moveForwardFourTimes() throws Exception {
         move();
         move();
         move();
