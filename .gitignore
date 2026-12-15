@@ -33,3 +33,4 @@ bin/
 untitled/
 .idea/
 *.iml
+**/static/mazes/
