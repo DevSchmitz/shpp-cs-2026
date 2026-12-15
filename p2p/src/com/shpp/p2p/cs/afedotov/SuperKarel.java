@@ -5,22 +5,22 @@ import com.shpp.karel.*;
 public class SuperKarel extends KarelTheRobot {
 
     public void turnRight() throws Exception {
-        turnLeft();
-        turnLeft();
-        turnLeft();
+        for (int i = 1; i <= 3;i++){
+            turnLeft();
+        }
     }
 
     public void turnAround() throws Exception {
-        turnLeft();
-        turnLeft();
+        for (int i = 1; i <= 2;i++){
+            turnLeft();
+        }
     }
 
 
     public void moveForwardFourTimes() throws Exception {
-        move();
-        move();
-        move();
-        move();
+        for(int i = 1;i <= 4;i++){
+            move();
+        }
     }
 
 }
