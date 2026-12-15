@@ -1,3 +1,5 @@
+package com.shpp.p2p.cs.afedotov;
+
 import com.shpp.karel.*;
 
 public class SuperKarel extends KarelTheRobot {

@@ -1,4 +1,8 @@
-public class Assignment1Part1 extends SuperKarel{
+package com.shpp.p2p.cs.afedotov.assignment1;
+
+import com.shpp.p2p.cs.afedotov.SuperKarel;
+
+public class Assignment1Part1 extends SuperKarel {
 
     @Override
     public void run() throws Exception {
@@ -32,6 +36,7 @@ public class Assignment1Part1 extends SuperKarel{
         turnAround();
         moveToWallAndTurnLeft();
     }
+
     /*
       Перевіряє, чи є біпер на поточній клітинці, і кладе його якщо він відсутній.
     */
@@ -40,6 +45,7 @@ public class Assignment1Part1 extends SuperKarel{
             putBeeper();
         }
     }
+
     /*
     Рухається вгору по стовпцю до стіни, заповнюючи кожну порожню клітинку біпером
     */
@@ -50,6 +56,7 @@ public class Assignment1Part1 extends SuperKarel{
         }
         putBeeperIfMissing();
     }
+
     /*
     Спускається вниз по стовпцю до стіни та повертає ліворуч
     */
