@@ -30,7 +30,6 @@ bin/
 .DS_Store
 
 ### Local ###
-untitled/
 .idea/
 *.iml
 **/static/mazes/
