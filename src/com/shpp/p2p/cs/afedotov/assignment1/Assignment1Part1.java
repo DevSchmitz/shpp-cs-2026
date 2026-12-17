@@ -1,70 +1,47 @@
 package com.shpp.p2p.cs.afedotov.assignment1;
 
-import com.shpp.p2p.cs.afedotov.SuperKarel;
-
 public class Assignment1Part1 extends SuperKarel {
-
+    /**
+     * Repairs damaged columns by filling them with beepers.
+     */
     @Override
     public void run() throws Exception {
-        processAllColumns();
-    }
-
-    /*
-     Метод визначає ширину світу одиночний чи широкий та заповнює біперами всі стовпці.
-    */
-    private void processAllColumns() throws Exception {
-        if (frontIsClear()) {
-            while (frontIsClear()) {
-                fillColumnWithBeepers();
-                moveForwardFourTimes();
-            }
-            if (frontIsBlocked()) {
-                fillColumnWithBeepers();
-            }
-        } else {
-            fillColumnWithBeepers();
+        while (frontIsClear()) {
+            turnLeftAndFillColumnWithBeepers();
+            moveDownColumnAndTurnLeft();
+            moveForwardFourTimes();
         }
-
+        turnLeftAndFillColumnWithBeepers();
+        moveDownColumnAndTurnLeft();
     }
 
-    /*
-      Метод для заповнення колони біперами
+    /**
+     * Turns left and moves up to the wall, filling empty cells with beepers.
      */
-    private void fillColumnWithBeepers() throws Exception {
+    private void turnLeftAndFillColumnWithBeepers() throws Exception {
         turnLeft();
-        fillColumnUp();
-        turnAround();
-        moveToWallAndTurnLeft();
+        while (frontIsClear()) {
+            putBeeperIfNoPresent();
+            move();
+        }
+        putBeeperIfNoPresent();
     }
 
-    /*
-      Перевіряє, чи є біпер на поточній клітинці, і кладе його якщо він відсутній.
-    */
-    private void putBeeperIfMissing() throws Exception {
+    /**
+     * Checks whether the current cell has a beeper and places one if it is missing.
+     */
+    private void putBeeperIfNoPresent() throws Exception {
         if (noBeepersPresent()) {
             putBeeper();
         }
     }
 
-    /*
-    Рухається вгору по стовпцю до стіни, заповнюючи кожну порожню клітинку біпером
-    */
-    private void fillColumnUp() throws Exception {
-        while (frontIsClear()) {
-            putBeeperIfMissing();
+    /**
+     * Moves Karel forward four steps.
+     */
+    public void moveForwardFourTimes() throws Exception {
+        for (int i = 0; i < 4; i++) {
             move();
         }
-        putBeeperIfMissing();
     }
-
-    /*
-    Спускається вниз по стовпцю до стіни та повертає ліворуч
-    */
-    private void moveToWallAndTurnLeft() throws Exception {
-        while (frontIsClear()) {
-            move();
-        }
-        turnLeft();
-    }
-
 }
